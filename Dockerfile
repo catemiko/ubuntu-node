@@ -6,7 +6,7 @@ ARG UBUNTU_VERSION="24.04"
 FROM ubuntu:${UBUNTU_VERSION} AS chiseled-rootfs
 ARG UBUNTU_VERSION="24.04"
 ARG CHISEL_VERSION="v1.5.1"
-ARG PEBBLE_VERSION="v1.33.2"
+ARG PEBBLE_VERSION="v1.33.4"
 # Redeclare BuildKit's target architecture without overriding it for arm64 builds.
 ARG TARGETARCH
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
@@ -51,8 +51,8 @@ RUN mkdir -p /rootfs/etc /rootfs/tmp && \
 # Per-arch checksum verification ensures the correct published artifact is used.
 RUN set -eux; \
     case "${TARGETARCH}" in \
-      amd64) pebble_sha256='e9d84f9e461a89abb4437af26a784917bd85cf1612c8de142a3b4449dff332d0' ;; \
-      arm64) pebble_sha256='0c19a80498da84e5615138bf804c85b782438c515832430fef8d40057418b4eb' ;; \
+      amd64) pebble_sha256='208135874b05b1587ee6ff3d374a5abad6ebd7606503e49a7c2f37d4ef7328ab' ;; \
+      arm64) pebble_sha256='4ea66e68361a0c782d0e3b512101c4611e82992d6905dd381563b8060505bb66' ;; \
       *) echo "Unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
     filename="pebble_${PEBBLE_VERSION}_linux_${TARGETARCH}.tar.gz"; \
